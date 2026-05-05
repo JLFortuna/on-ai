@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>On AI — A Reading List for Operators · Jimmy Fortuna</title>
+<meta name="description" content="A curated reading list on artificial intelligence for business leaders — capital, adoption, workforce, strategy, cognition, and field lessons. Companion notes to a YPO Southern 7 presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Deck-derived palette */
+    --ink-deep: #011A24;
+    --ink: #022235;
+    --ink-mid: #033354;
+    --ink-soft: #1B2D45;
+    --bg: #FFFFFF;
+    --bg-cream: #F7F5F0;
+    --bg-pale: #ECF6FB;
+    --accent-lime: #B2C612;
+    --accent-lime-deep: #5E7721;
+    --accent-crimson: #861623;
+    --accent-sage: #A8B789;
+    --accent-cyan: #4FA8E0;
+    --muted: #6E6E6E;
+    --muted-soft: #838787;
+    --rule: #D5D5D5;
+    --rule-soft: #E7EAED;
+    --display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --body: 'Raleway', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--ink-mid); text-decoration: none; transition: color .15s ease; }
+  a:hover { color: var(--accent-crimson); }
+
+  /* ───────── TOPBAR ───────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ink-deep);
+    border-bottom: 2px solid var(--accent-lime);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 0 32px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .brand a { color: #FFFFFF; }
+  .brand .accent { color: var(--accent-lime); }
+  .topnav {
+    display: flex; gap: 22px;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .topnav a { color: rgba(255,255,255,0.72); }
+  .topnav a:hover, .topnav a.active { color: var(--accent-lime); }
+  @media (max-width: 820px) { .topnav { display: none; } }
+
+  /* ───────── MASTHEAD (mirrors slide 1) ───────── */
+  .masthead {
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 540px;
+  }
+  @media (max-width: 820px) {
+    .masthead-inner { grid-template-columns: 1fr; min-height: auto; }
+  }
+  .masthead-photo {
+    background-image: url('images/jimmy-portrait.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    min-height: 320px;
+  }
+  .masthead-text {
+    background: #FFFFFF;
+    color: var(--ink-deep);
+    padding: 64px 56px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  @media (max-width: 820px) { .masthead-text { padding: 48px 32px; } }
+  .kicker {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-crimson);
+    margin-bottom: 28px;
+  }
+  h1.title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0 0 22px;
+    color: var(--ink-deep);
+  }
+  .subtitle {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.45;
+    color: var(--ink-mid);
+    margin: 0 0 32px;
+    max-width: 480px;
+  }
+  .masthead-meta {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    margin-top: auto;
+  }
+  .masthead-meta .by { color: var(--ink-deep); font-weight: 700; }
+
+  /* ───────── INTRO ───────── */
+  .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .intro {
+    padding: 72px 0 24px;
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 720px;
+  }
+  .intro p { margin: 0 0 18px; }
+  .intro p strong { color: var(--ink-deep); font-weight: 700; }
+
+  /* ───────── TOC ───────── */
+  .toc {
+    margin: 56px auto 96px;
+    border-top: 4px solid var(--ink-deep);
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 0 28px;
+  }
+  .toc-label {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent-crimson);
+    margin: 0 0 22px;
+  }
+  .toc-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 36px;
+  }
+  @media (max-width: 600px) { .toc-list { grid-template-columns: 1fr; } }
+  .toc-list li {
+    border-top: 1px solid var(--rule-soft);
+  }
+  .toc-list li:first-child, .toc-list li:nth-child(2) { border-top: none; }
+  .toc-list a {
+    display: flex; align-items: baseline; gap: 16px;
+    padding: 14px 0;
+    color: var(--ink-deep);
+  }
+  .toc-num {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--accent-crimson);
+    min-width: 28px;
+  }
+  .toc-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .toc-list a:hover .toc-title { color: var(--accent-crimson); }
+
+  /* ───────── SECTION DIVIDER (mirrors slide 3 / 32 / 45) ───────── */
+  .divider {
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    margin-top: 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .divider::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 50%, rgba(79,168,224,0.15), transparent 60%);
+  }
+  .divider-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 80px 32px 64px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+  }
+  @media (max-width: 720px) {
+    .divider-inner { grid-template-columns: 1fr; gap: 0; padding: 60px 32px 48px; }
+  }
+  .divider-num {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(140px, 18vw, 220px);
+    line-height: 0.85;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: -0.06em;
+    text-align: left;
+    border-left: 4px solid var(--accent-lime);
+    padding-left: 24px;
+  }
+  @media (max-width: 720px) {
+    .divider-num { font-size: 100px; margin-bottom: 12px; padding-left: 16px; }
+  }
+  .divider-content { padding-right: 16px; }
+  .divider-eyebrow {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-lime);
+    margin-bottom: 18px;
+  }
+  .divider-title {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(30px, 4.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+    color: #FFFFFF;
+  }
+  .divider-deck {
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.78);
+    max-width: 600px;
+    margin: 0;
+  }
+
+  /* ───────── ENTRIES ───────── */
+  section.theme { background: var(--bg); }
+  .entries { padding: 56px 0 32px; }
+
+  article.entry {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  article.entry:last-child { border-bottom: none; }
+  .entry-meta {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .entry-meta .dot { color: var(--rule); font-weight: 400; }
+
+  /* Source-type chip — caption-strip styling from deck */
+  .chip {
+    display: inline-flex; align-items: center;
+    padding: 5px 11px 4px;
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: var(--ink-deep);
+    line-height: 1;
+  }
+  .chip.x { background: #000000; }
+  .chip.report { background: var(--ink-mid); }
+  .chip.essay { background: var(--ink-soft); }
+  .chip.paper { background: var(--accent-lime-deep); }
+  .chip.substack { background: var(--accent-lime); color: var(--ink-deep); }
+  .chip.youtube { background: var(--accent-crimson); }
+  .chip.documentary { background: var(--ink-deep); border: 1px solid var(--accent-lime); }
+  .chip.podcast { background: var(--ink-mid); border: 1px solid var(--accent-cyan); }
+  .chip.news { background: var(--muted-soft); }
+  .chip.policy { background: var(--accent-sage); color: var(--ink-deep); }
+
+  .entry-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(20px, 2.2vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink-deep);
+    margin: 6px 0 8px;
+  }
+  .entry-byline {
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .entry-byline strong { color: var(--ink); font-weight: 700; }
+  .entry-note {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 18px;
+    max-width: 720px;
+  }
+  .entry-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-deep);
+    border-bottom: 2px solid var(--accent-lime);
+    padding-bottom: 2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .entry-link::after { content: "→"; transition: transform .15s ease; }
+  .entry-link:hover { color: var(--accent-crimson); border-bottom-color: var(--accent-crimson); }
+  .entry-link:hover::after { transform: translateX(3px); }
+
+  /* ───────── FEATURE CARDS (Voices, Watch) ───────── */
+  .feature-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 36px;
+    background: var(--bg-cream);
+    border-left: 6px solid var(--accent-lime);
+    margin: 24px 0;
+  }
+  @media (max-width: 720px) {
+    .feature-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  }
+  .feature-card.crimson { border-left-color: var(--accent-crimson); }
+  .feature-card.cyan { border-left-color: var(--accent-cyan); }
+  .feature-card.documentary { border-left-color: var(--accent-lime); background: var(--ink-deep); color: #FFFFFF; }
+  .feature-card.documentary .entry-title { color: #FFFFFF; }
+  .feature-card.documentary .entry-byline { color: rgba(255,255,255,0.78); }
+  .feature-card.documentary .entry-byline strong { color: #FFFFFF; }
+  .feature-card.documentary .entry-note { color: rgba(255,255,255,0.86); }
+  .feature-card.documentary .entry-link { color: #FFFFFF; border-bottom-color: var(--accent-lime); }
+  .feature-card.documentary .entry-link:hover { color: var(--accent-lime); border-bottom-color: var(--accent-lime); }
+
+  /* Thumbnails — SVG placeholders */
+  .thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    overflow: hidden;
+    position: relative;
+  }
+  .thumb.poster { aspect-ratio: 2 / 3; }
+  @media (max-width: 720px) { .thumb { max-width: 200px; } }
+  .thumb svg { display: block; width: 100%; height: 100%; }
+  .feature-content { display: flex; flex-direction: column; justify-content: center; }
+
+  /* ───────── ORNAMENT ───────── */
+  .ornament {
+    text-align: center;
+    color: var(--rule);
+    margin: 24px 0 24px;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: 0.6em;
+    font-size: 14px;
+  }
+
+  /* ───────── COLOPHON ───────── */
+  footer.colophon {
+    background: var(--ink-deep);
+    color: rgba(255,255,255,0.78);
+    margin-top: 80px;
+    padding: 72px 0 64px;
+  }
+  .colophon-inner { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .colophon h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-lime);
+    margin: 0 0 16px;
+  }
+  .colophon p {
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 16px;
+    max-width: 640px;
+  }
+  .colophon strong { color: #FFFFFF; font-weight: 600; }
+  .colophon-meta {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky topbar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="#top">On <span class="accent">AI</span></a></div>
+    <nav class="topnav">
+      <a href="#capital">Capital</a>
+      <a href="#adoption">Adoption</a>
+      <a href="#workforce">Workforce</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#field">Field</a>
+      <a href="#voices">Voices</a>
+      <a href="#watch">Watch</a>
+      <a href="#read">Read</a>
+    </nav>
+  </div>
+</div>
+
+<div id="top"></div>
+
+<!-- Masthead — mirrors deck slide 1 -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-photo" aria-label="Portrait of Jimmy Fortuna"></div>
+    <div class="masthead-text">
+      <div class="kicker">Artificial Intelligence</div>
+      <h1 class="title">On AI</h1>
+      <p class="subtitle">A reading list for operators — capital, adoption, workforce, strategy, cognition, and field lessons. Companion notes to a YPO Southern&nbsp;7 presentation.</p>
+      <div class="masthead-meta"><span class="by">Jimmy Fortuna</span> &nbsp; · &nbsp; Updated May 2026</div>
+    </div>
+  </div>
+</header>
+
+<!-- Intro -->
+<div class="container">
+  <section class="intro">
+    <p>This page collects what I have found genuinely useful while preparing a YPO presentation on artificial intelligence — the capital flowing into it, the adoption patterns emerging from it, the strategic questions it raises, and the second-order effects that are starting to show. <strong>Most of it is written by people I trust to think carefully.</strong> Some of it disagrees with the rest of it on purpose. The goal is not consensus; the goal is a serious shelf.</p>
+    <p>Each entry includes a brief note on what it is and why it earned a place here. Everything links to the original source.</p>
+  </section>
+
+  <!-- TOC -->
+  <nav class="toc" aria-label="Section index">
+    <div class="toc-label">Sections</div>
+    <ol class="toc-list">
+      <li><a href="#capital"><span class="toc-num">01</span><span class="toc-title">Capital &amp; Markets</span></a></li>
+      <li><a href="#adoption"><span class="toc-num">02</span><span class="toc-title">Adoption &amp; Readiness</span></a></li>
+      <li><a href="#workforce"><span class="toc-num">03</span><span class="toc-title">Workforce &amp; Future of Work</span></a></li>
+      <li><a href="#strategy"><span class="toc-num">04</span><span class="toc-title">Strategy &amp; Competitive Dynamics</span></a></li>
+      <li><a href="#field"><span class="toc-num">05</span><span class="toc-title">Field Lessons</span></a></li>
+      <li><a href="#voices"><span class="toc-num">06</span><span class="toc-title">Voices to Follow</span></a></li>
+      <li><a href="#watch"><span class="toc-num">07</span><span class="toc-title">Watch &amp; Listen</span></a></li>
+      <li><a href="#read"><span class="toc-num">08</span><span class="toc-title">Read</span></a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ============ SECTION 1: Capital & Markets ============ -->
+<div id="capital" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">01</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 01</div>
+      <h2 class="divider-title">Capital &amp; Markets</h2>
+      <p class="divider-deck">The trillion-dollar question: can the revenue ever catch up to the capex? Five pieces that frame the math, plus the strongest counter-thesis on services as the new software.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Research Note</span>
+      <span>Sequoia Capital</span>
+      <span class="dot">·</span>
+      <span>Sept 2024</span>
+    </div>
+    <h3 class="entry-title">AI's $600B Question</h3>
+    <p class="entry-byline">By <strong>David Cahn</strong>, Sequoia Capital</p>
+    <p class="entry-note">The piece that started the public conversation about whether AI infrastructure spending can be paid back by AI revenue. Cahn updates his earlier "$200B Question" with a $600B revenue gap based on then-current GPU spend. The framing — capex now, revenue later, but how much later? — is the right starting point for any investor or operator trying to size the bet.</p>
+    <a class="entry-link" href="https://www.sequoiacap.com/article/ais-600b-question/" target="_blank" rel="noopener">Read on sequoiacap.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Research Note</span>
+      <span>Sparkline Capital</span>
+      <span class="dot">·</span>
+      <span>2026</span>
+    </div>
+    <h3 class="entry-title">Surviving the AI Capex Boom</h3>
+    <p class="entry-byline">By <strong>Kai Wu</strong>, Sparkline Capital</p>
+    <p class="entry-note">An update to Wu's earlier work on AI capex, now reframed around how to position a portfolio through the boom rather than just sizing the required revenue. Reads like a real research desk note rather than a hot take, and pairs naturally with Cahn's $600B framing: one asks whether the math works, this one asks how to invest while we find out.</p>
+    <a class="entry-link" href="https://www.sparklinecapital.com/post/surviving-the-ai-capex-boom" target="_blank" rel="noopener">Read on sparklinecapital.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Industry Report</span>
+      <span>Bain &amp; Company</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">$2 Trillion in New Revenue Needed to Fund AI's Scaling Trend</h3>
+    <p class="entry-byline">From <strong>Bain &amp; Company's</strong> 6th Annual Global Technology Report</p>
+    <p class="entry-note">Notable not because the number is new — Wu and others have landed in similar territory — but because of who is now publishing it. When Bain frames the $2T as <em>required</em> revenue to fund the scaling trend rather than as opportunity to capture, the consultant consensus has effectively converged with the skeptics' analytical posture. Reads naturally alongside Cahn ($600B) and Wu (Surviving the Capex Boom) as the third leg of the required-revenue conversation.</p>
+    <a class="entry-link" href="https://www.bain.com/about/media-center/press-releases/20252/$2-trillion-in-new-revenue-needed-to-fund-ais-scaling-trend---bain--companys-6th-annual-global-technology-report/" target="_blank" rel="noopener">Read on bain.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip news">Equity Research</span>
+      <span>Morningstar</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">Why the AI Spending Spree Could Spell Trouble for Investors</h3>
+    <p class="entry-byline">By <strong>Morningstar</strong></p>
+    <p class="entry-note">Morningstar's analysts on the asymmetry between hyperscaler capex and current monetization. A more cautious framing than the sell-side consensus and worth reading even — or especially — if you disagree.</p>
+    <a class="entry-link" href="https://www.morningstar.com/markets/why-ai-spending-spree-could-spell-trouble-investors" target="_blank" rel="noopener">Read on morningstar.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip essay">Essay</span>
+      <span>Sequoia Capital</span>
+      <span class="dot">·</span>
+      <span>2024</span>
+    </div>
+    <h3 class="entry-title">Services: The New Software</h3>
+    <p class="entry-byline">By <strong>Konstantine Buhler</strong> &amp; team, Sequoia Capital</p>
+    <p class="entry-note">The most important counter-thesis to the AI capex bear case. The argument: AI doesn't just compete in the software TAM — it compresses the cost of delivering professional services toward the marginal cost of software, opening a far larger market. Reframes the question from "can AI software pay back the capex?" to "does AI eat services revenue?"</p>
+    <a class="entry-link" href="https://sequoiacap.com/article/services-the-new-software/" target="_blank" rel="noopener">Read on sequoiacap.com</a>
+  </article>
+
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 2: Adoption & Readiness ============ -->
+<div id="adoption" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">02</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 02</div>
+      <h2 class="divider-title">Adoption &amp; Readiness</h2>
+      <p class="divider-deck">What is actually happening inside organizations — not what the press releases say. Studies from MIT, the OECD, and the major consultancies, with a useful gap between adoption ambition and adoption reality.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Research Report</span>
+      <span>MIT</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">The State of AI in Business 2025</h3>
+    <p class="entry-byline">By <strong>MIT NANDA Initiative</strong> (NSF)</p>
+    <p class="entry-note">The single most-cited adoption study of the year, partly because of one finding: roughly 95% of enterprise AI pilots have not produced measurable business value. Whether you trust the methodology or not, the gap between deployment activity and deployment outcome is the most important fact about enterprise AI right now.</p>
+    <a class="entry-link" href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">CEO Survey</span>
+      <span>PwC</span>
+      <span class="dot">·</span>
+      <span>2026</span>
+    </div>
+    <h3 class="entry-title">28th Annual Global CEO Survey</h3>
+    <p class="entry-byline">By <strong>PwC</strong></p>
+    <p class="entry-note">PwC's annual read of the C-suite, with this year's edition heavy on AI prioritization, reinvention, and the trust/governance gap. Best used not as truth but as evidence of what CEOs say they think — which is itself a leading indicator.</p>
+    <a class="entry-link" href="https://www.pwc.com/gx/en/ceo-survey/2025/28th-ceo-survey.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">CEO Outlook</span>
+      <span>EY</span>
+      <span class="dot">·</span>
+      <span>2026</span>
+    </div>
+    <h3 class="entry-title">CEO Outlook 2026</h3>
+    <p class="entry-byline">By <strong>EY-Parthenon</strong></p>
+    <p class="entry-note">A useful pairing to the PwC survey from a different sample. EY-Parthenon's CEO Outlook tends to surface more candor on the gap between AI ambition and AI execution. Worth reading both and looking for what they agree on.</p>
+    <a class="entry-link" href="https://www.ey.com/en_gl/ceo/ceo-outlook-global-report" target="_blank" rel="noopener">Read on ey.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Strategy Paper</span>
+      <span>EY</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">How the Productivity Reset Will Redefine Value</h3>
+    <p class="entry-byline">By <strong>EY-Parthenon</strong></p>
+    <p class="entry-note">EY's argument that AI is forcing a structural reset of productivity expectations — and that the firms that capture the value will be those that rewire workflows, not just bolt AI onto existing ones. The "redefine value" framing is the right one for boards.</p>
+    <a class="entry-link" href="https://www.ey.com/en_gl/megatrends/how-the-productivity-reset-will-redefine-value" target="_blank" rel="noopener">Read on ey.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip policy">Policy Research</span>
+      <span>OECD</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">AI Adoption by Small and Medium-Sized Enterprises</h3>
+    <p class="entry-byline">By <strong>OECD</strong></p>
+    <p class="entry-note">The cross-country picture on SMB AI adoption — where the gaps are, what is holding them back, and what kind of policy and capability-building actually moves the needle. Most US-centric coverage misses the structural picture this provides.</p>
+    <a class="entry-link" href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/ai-adoption-by-small-and-medium-sized-enterprises_9c48eae6/426399c1-en.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Survey</span>
+      <span>HBR Analytic Services</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">Data Readiness for the AI Revolution</h3>
+    <p class="entry-byline">By <strong>HBR Analytic Services</strong>, sponsored by <strong>Profisee</strong></p>
+    <p class="entry-note">A practitioner's read on the data plumbing problem. If your data infrastructure is not in shape, AI ambitions stay theoretical. Useful checklist quality.</p>
+    <a class="entry-link" href="https://hbr.org/resources/pdfs/comm/profisee/DataReadinessForTheAIRevolution.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">Survey</span>
+      <span>HBR Analytic Services × Hyland</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">Bridging the Gap</h3>
+    <p class="entry-byline">By <strong>HBR Analytic Services</strong>, sponsored by <strong>Hyland</strong></p>
+    <p class="entry-note">Companion piece to the Data Readiness study, focused on the structural gap between AI ambition and the data and content infrastructure most enterprises actually have. Worth a separate read for anyone whose AI plans depend on unstructured-content access.</p>
+    <a class="entry-link" href="https://hbr.org/resources/pdfs/comm/hyland/BridgingtheGap.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 3: Workforce & Future of Work ============ -->
+<div id="workforce" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">03</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 03</div>
+      <h2 class="divider-title">Workforce &amp; Future of Work</h2>
+      <p class="divider-deck">Where the labor question actually lands. Long-form views from the World Economic Forum, a major retailer's CEO going on record, and operators reporting from inside professional services as the productivity ratios shift.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip report">White Paper</span>
+      <span>World Economic Forum</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">Four Futures for Jobs in the New Economy: AI and Talent in 2030</h3>
+    <p class="entry-byline">By <strong>World Economic Forum</strong></p>
+    <p class="entry-note">A scenario-planning framework rather than a forecast. The four futures vary on automation pace and policy response, and the differences in each scenario's labor outcomes are sharper than most coverage admits. Useful for stress-testing assumptions about hiring three years out.</p>
+    <a class="entry-link" href="https://reports.weforum.org/docs/WEF_Four_Futures_for_Jobs_in_the_New_Economy_AI_and_Talent_in_2030_2025.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip news">News</span>
+      <span>Wall Street Journal</span>
+      <span class="dot">·</span>
+      <span>2025</span>
+    </div>
+    <h3 class="entry-title">Walmart CEO Issues Wake-Up Call: "AI Is Going to Change Literally Every Job"</h3>
+    <p class="entry-byline">By <strong>Sarah Nassauer</strong>, Wall Street Journal</p>
+    <p class="entry-note">Doug McMillon on the record about AI's expected impact on Walmart's 2.1 million workers. When the country's largest private employer says this on the record, it stops being a tech industry conversation.</p>
+    <a class="entry-link" href="https://www.wsj.com/tech/ai/walmart-ceo-doug-mcmillon-ai-job-losses-dbaca3aa" target="_blank" rel="noopener">Read on wsj.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Thread</span>
+      <span>Mar 11, 2026</span>
+    </div>
+    <h3 class="entry-title">The 10x Lawyer and the Great Re-sorting of the Legal Market</h3>
+    <p class="entry-byline">By <strong>Zack Shapiro</strong> · @zackbshapiro</p>
+    <p class="entry-note">A concrete read on AI hitting a knowledge-work profession that nearly every YPO member interacts with. The argument: AI-augmented lawyers can do what used to require much larger teams, which means smaller AI-native firms can now displace large incumbents. The economics matter even if you don't run a law firm.</p>
+    <a class="entry-link" href="https://x.com/zackbshapiro/status/2031717962948690355" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 1, 2026</span>
+    </div>
+    <h3 class="entry-title">Marc Andreessen on Lenny's Podcast — Macro Strategic Frame on AI, Jobs, Careers</h3>
+    <p class="entry-byline">Shared by <strong>Anish Moonka</strong> · @AnishA_Moonka</p>
+    <p class="entry-note">A pointer to a 105-minute Andreessen interview that does the work of a long article — broad strategic frame on AI's effect on jobs and careers, with quotable framings throughout. Better as listening than reading; see also Watch &amp; Listen.</p>
+    <a class="entry-link" href="https://x.com/AnishA_Moonka/status/2028228263290822922" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 9, 2026</span>
+    </div>
+    <h3 class="entry-title">AI Atrophy: The Quieter Risk</h3>
+    <p class="entry-byline">By <strong>Ryan Deiss</strong> · @ryandeiss</p>
+    <p class="entry-note">Not the AI-takes-jobs argument — the AI-erodes-skills argument. Riff on a Paul Graham line: if our daily work no longer keeps us strong, we have to "work out" deliberately. Worth taking seriously as a leadership and management question, not just a personal one.</p>
+    <a class="entry-link" href="https://x.com/ryandeiss/status/2031047689916293370" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 15, 2026</span>
+    </div>
+    <h3 class="entry-title">Why Product Strategy Just Became the Highest-Leverage PM Skill</h3>
+    <p class="entry-byline">By <strong>Aakash Gupta</strong> · @aakashgupta</p>
+    <p class="entry-note">Concrete productivity datapoint: a 5-person engineering team now produces in a week what used to take a month. Whether or not that holds up at scale, the directional shift is real, and it changes how you should think about engineering org sizing.</p>
+    <a class="entry-link" href="https://x.com/aakashgupta/status/2033122785803862436" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 4: Strategy & Competitive Dynamics ============ -->
+<div id="strategy" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">04</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 04</div>
+      <h2 class="divider-title">Strategy &amp; Competitive Dynamics</h2>
+      <p class="divider-deck">Moats, positioning, and the question of what kind of business survives. The strategic shape of the AI era is being argued out in real time; these are the arguments worth following.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Essay</span>
+      <span>Mar 15, 2026</span>
+    </div>
+    <h3 class="entry-title">The Strategic Moat in the AI Era</h3>
+    <p class="entry-byline">By <strong>Chamath Palihapitiya</strong> · @chamath</p>
+    <p class="entry-note">A first-principles take on how traditional competitive moats — network effects, switching costs, scale, brand — are being reshaped by AI. Whether or not you buy Chamath's specific framework, the question of what counts as a defensible position post-AI is the right strategic question to be wrestling with.</p>
+    <a class="entry-link" href="https://x.com/chamath/status/2033385903520129161" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Thread</span>
+      <span>Mar 18, 2026</span>
+    </div>
+    <h3 class="entry-title">Legacy SaaS Is a Translation Layer</h3>
+    <p class="entry-byline">By <strong>Rohan Paul</strong> · @rohanpaul_ai</p>
+    <p class="entry-note">The argument that traditional SaaS exists largely to force humans to think like computers — and that agentic software removes that need entirely. Includes a granular feature-by-feature comparison. If you depend on SaaS vendors strategically, this is the kind of frame you need to be aware of.</p>
+    <a class="entry-link" href="https://x.com/rohanpaul_ai/status/2034253844197376449" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 20, 2026</span>
+    </div>
+    <h3 class="entry-title">Will AI Save SaaS Stocks?</h3>
+    <p class="entry-byline">By <strong>Xiaoyin Qu</strong> · @quxiaoyin</p>
+    <p class="entry-note">The mirror of the Rohan Paul piece — asking whether SaaS incumbents' AI pivots can hold their stock prices, and whether the real disruption is that AI lets companies build internally what they used to buy. Useful for anticipating shifts in vendor relationships.</p>
+    <a class="entry-link" href="https://x.com/quxiaoyin/status/2035023745908183386" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip essay">Essay</span>
+      <span>The Guardian</span>
+      <span class="dot">·</span>
+      <span>Jan 2026</span>
+    </div>
+    <h3 class="entry-title">The AI Bubble, the Burst, and the Reverse Centaur</h3>
+    <p class="entry-byline">By <strong>Cory Doctorow</strong>, in The Guardian</p>
+    <p class="entry-note">Included specifically because Doctorow disagrees with most of this list. His critique of AI as economic and political phenomenon is the strongest version of the skeptical case — here, on what happens when the bubble bursts and on the "reverse centaur" pattern in which AI replaces human judgment rather than augmenting it. "Investor-grade" reading lists that don't include the strongest disagreement are, in my view, doing it wrong.</p>
+    <a class="entry-link" href="https://www.theguardian.com/us-news/ng-interactive/2026/jan/18/tech-ai-bubble-burst-reverse-centaur" target="_blank" rel="noopener">Read on theguardian.com</a>
+  </article>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 5: Field Lessons ============ -->
+<div id="field" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">05</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 05</div>
+      <h2 class="divider-title">Field Lessons</h2>
+      <p class="divider-deck">Operator stories from inside the work. Lower altitude than the strategy pieces, higher signal than most. The point is not that any single example generalizes — the point is the cumulative texture.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 18, 2026</span>
+    </div>
+    <h3 class="entry-title">Domain Expertise + AI Will Beat Generic Software Startups</h3>
+    <p class="entry-byline">By <strong>Todd Saunders</strong> · @toddsaunders</p>
+    <p class="entry-note">A mechanical engineer in industrial piping using AI to build custom tools that out-perform generic SaaS. Concrete proof of a thesis I keep coming back to: in the AI era, deep operating knowledge of an industry is the moat, and the software is the cheap part. Especially relevant to YPO's industrial diversity.</p>
+    <a class="entry-link" href="https://x.com/toddsaunders/status/2034243420147859716" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Apr 2026</span>
+    </div>
+    <h3 class="entry-title">Institutional Memory is a Business Asset</h3>
+    <p class="entry-byline">By <strong>Todd Saunders</strong> · @toddsaunders</p>
+    <p class="entry-note">A claim worth taking seriously: the durable AI moat is not the model — it is the company's institutional memory, encoded in a way AI agents can consume. Tacit knowledge stops being an intangible cultural asset and becomes a literal balance-sheet item — structured, persistent, leverageable by both new hires and AI. The implication for M&amp;A is the obvious second-order one: companies whose institutional memory is already structured for AI consumption will command a premium.</p>
+    <a class="entry-link" href="https://x.com/toddsaunders/status/2049502236577829145" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 16, 2026</span>
+    </div>
+    <h3 class="entry-title">$20K Quoted, $0 Spent: Building an ISO 9001 System with AI</h3>
+    <p class="entry-byline">By <strong>Josh Schultz</strong> · @joshuamschultz</p>
+    <p class="entry-note">A consultant quote of $20K for ISO 9001 documentation, replaced by an AI-built equivalent at no cost. The interesting question isn't whether the AI version is as good — it's what happens to the consulting market when the floor on quality compliance work falls this fast.</p>
+    <a class="entry-link" href="https://x.com/joshuamschultz/status/2033721522553319749" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip news">News</span>
+      <span>Fortune</span>
+      <span class="dot">·</span>
+      <span>Mar 2026</span>
+    </div>
+    <h3 class="entry-title">An Australian Entrepreneur Used AI to Build a Custom mRNA Cancer Vaccine for His Dog</h3>
+    <p class="entry-byline">In <strong>Fortune</strong></p>
+    <p class="entry-note">A tech entrepreneur with no biology background designed a custom mRNA cancer vaccine for his dog Rosie, working with researchers at UNSW. Whatever you think of the case as a singular event, the underlying data point is real and worth taking seriously: AI is collapsing the cost of expertise far beyond software, and the implications for industries that rely on credentialed specialists run wider than the headlines suggest.</p>
+    <a class="entry-link" href="https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/" target="_blank" rel="noopener">Read on fortune.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 16, 2026</span>
+    </div>
+    <h3 class="entry-title">Five Weeks Trying to Vibe-Code a SaaS Replacement</h3>
+    <p class="entry-byline">By <strong>Rishi Mody</strong> · @rishimody</p>
+    <p class="entry-note">A reality check on AI-built software. After five weeks of trying to replace an established SaaS product with AI tooling, the original software turned out to be "actually a quite complex and thoughtful piece of software." The right counterweight to the cheerleading.</p>
+    <a class="entry-link" href="https://x.com/rishimody/status/2033408426013823484" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Post</span>
+      <span>Mar 18, 2026</span>
+    </div>
+    <h3 class="entry-title">Claude Code Adoption Curve</h3>
+    <p class="entry-byline">By <strong>Rihard Jarc</strong> · @RihardJarc</p>
+    <p class="entry-note">Concrete adoption-curve data on AI coding tools. The shape is what matters: companies that delay risk being significantly behind in months, not years. Read this one for calibration.</p>
+    <a class="entry-link" href="https://x.com/RihardJarc/status/2034297292111376619" target="_blank" rel="noopener">Read on x.com</a>
+  </article>
+
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 7: Voices to Follow ============ -->
+<div id="voices" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">06</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 06</div>
+      <h2 class="divider-title">Voices to Follow</h2>
+      <p class="divider-deck">If you only follow three people on AI, follow these. They publish consistently, think carefully, and produce the kind of work that compounds.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="feature-card">
+    <div class="thumb" aria-label="Ethan Mollick portrait placeholder">
+      <!-- SVG placeholder; swap for /images/mollick.jpg when available -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-mollick" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#022235"/>
+            <stop offset="100%" stop-color="#033354"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#g-mollick)"/>
+        <circle cx="100" cy="78" r="32" fill="#B2C612" opacity="0.18"/>
+        <circle cx="100" cy="78" r="22" fill="#B2C612"/>
+        <text x="100" y="84" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" fill="#022235">EM</text>
+        <text x="100" y="142" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#FFFFFF">ETHAN MOLLICK</text>
+        <text x="100" y="162" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.6)">ONE USEFUL THING</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip substack">Substack</span>
+        <span>One Useful Thing</span>
+      </div>
+      <h3 class="entry-title">Ethan Mollick — One Useful Thing</h3>
+      <p class="entry-byline"><strong>Wharton professor</strong> writing on the practical reality of AI in work and education</p>
+      <p class="entry-note">The single most useful regular publication on AI for thinking practitioners. Mollick writes from inside genuine experimentation — he and his team test things and report what actually happens — and his prose is calibrated for people who want to be better at this work without becoming machine-learning researchers. If you read one Substack on AI, this is it.</p>
+      <a class="entry-link" href="https://www.oneusefulthing.org/" target="_blank" rel="noopener">Subscribe at oneusefulthing.org</a>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="thumb" aria-label="Nate B. Jones portrait placeholder">
+      <!-- SVG placeholder; swap for /images/nate-jones.jpg when available -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-nate" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="100%" stop-color="#022235"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#g-nate)"/>
+        <polygon points="80,68 80,108 120,88" fill="#861623"/>
+        <text x="100" y="142" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#FFFFFF">NATE B. JONES</text>
+        <text x="100" y="162" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.6)">YOUTUBE</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip youtube">YouTube</span>
+        <span>Daily AI commentary</span>
+      </div>
+      <h3 class="entry-title">Nate B. Jones</h3>
+      <p class="entry-byline"><strong>Daily AI commentary</strong> on the news, models, and what changes for working teams</p>
+      <p class="entry-note">A smart, calibrated daily read on what's happening in AI — newsworthy launches, contextual analysis, and what it means for people running businesses. The tempo and judgment make him stand out from the hot-take crowd. The right channel for staying current without drowning.</p>
+      <a class="entry-link" href="https://www.youtube.com/@NateBJones" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="entry-meta">
+      <span class="chip x">X · Authors</span>
+      <span>From the X posts above</span>
+    </div>
+    <h3 class="entry-title">A Short List from the X Posts Above</h3>
+    <p class="entry-byline">If you want to broaden the daily input</p>
+    <p class="entry-note">Every author cited in the X sections of this list is worth following at least lightly. If you must pick three, I would pick <strong>Todd Saunders</strong> (@toddsaunders) for operator-grade insight, <strong>Chamath Palihapitiya</strong> (@chamath) for strategic framing, and <strong>Anthony Pompliano</strong> (@APompliano) for field reports. The signal-to-noise ratio on X about AI is bad in the aggregate but very good in narrow cuts.</p>
+  </article>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 8: Watch & Listen ============ -->
+<div id="watch" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">07</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 07</div>
+      <h2 class="divider-title">Watch &amp; Listen</h2>
+      <p class="divider-deck">Three long-form pieces worth setting aside the time for. Two documentaries — one on the institutional history of modern AI, one on the personal experience of living alongside it — and the best long-form interview on its strategic stakes.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="feature-card documentary">
+    <div class="thumb poster" aria-label="The Thinking Game movie poster placeholder">
+      <!-- SVG placeholder; swap for /images/thinking-game-poster.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-thinking" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="60%" stop-color="#022235"/>
+            <stop offset="100%" stop-color="#033354"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-thinking)"/>
+        <!-- abstract chess/thinking motif -->
+        <g opacity="0.5">
+          <line x1="0" y1="80" x2="200" y2="80" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="0" y1="160" x2="200" y2="160" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="0" y1="240" x2="200" y2="240" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="50" y1="0" x2="50" y2="300" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="100" y1="0" x2="100" y2="300" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="150" y1="0" x2="150" y2="300" stroke="#4FA8E0" stroke-width="0.5"/>
+        </g>
+        <circle cx="100" cy="120" r="14" fill="#B2C612"/>
+        <text x="100" y="190" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="18" letter-spacing="2" fill="#FFFFFF">THE</text>
+        <text x="100" y="216" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="2" fill="#FFFFFF">THINKING</text>
+        <text x="100" y="240" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="2" fill="#B2C612">GAME</text>
+        <text x="100" y="270" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.5)">A DOCUMENTARY · 2024</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip documentary">Documentary</span>
+        <span>2024</span>
+      </div>
+      <h3 class="entry-title">The Thinking Game</h3>
+      <p class="entry-byline">A documentary on <strong>Demis Hassabis</strong> and the founding of DeepMind</p>
+      <p class="entry-note">If you only watch one thing on AI this year, watch this. The Thinking Game is an unusually thoughtful documentary about the people who built DeepMind, the problems they were really trying to solve, and what it actually feels like to be inside the work as it succeeds. It is not a hype piece. It will reframe how you think about what AI is for.</p>
+      <a class="entry-link" href="https://www.thethinkinggame.com/" target="_blank" rel="noopener">Find at thethinkinggame.com</a>
+    </div>
+  </article>
+
+  <article class="feature-card documentary">
+    <div class="thumb poster" aria-label="The AI Doc movie poster placeholder">
+      <!-- SVG placeholder; swap for /images/ai-doc-apocaloptimist.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-aidoc" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="55%" stop-color="#1B2D45"/>
+            <stop offset="100%" stop-color="#3A5570"/>
+          </linearGradient>
+          <radialGradient id="g-sun" cx="50%" cy="65%" r="42%">
+            <stop offset="0%" stop-color="#B2C612" stop-opacity="0.85"/>
+            <stop offset="60%" stop-color="#B2C612" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-aidoc)"/>
+        <!-- horizon line + emerging-sun motif (apocalypse + optimism) -->
+        <rect x="0" y="200" width="200" height="100" fill="url(#g-sun)"/>
+        <line x1="0" y1="200" x2="200" y2="200" stroke="rgba(178,198,18,0.35)" stroke-width="0.6"/>
+        <circle cx="100" cy="200" r="14" fill="#B2C612" opacity="0.9"/>
+        <circle cx="100" cy="200" r="22" fill="none" stroke="#B2C612" stroke-width="0.5" opacity="0.5"/>
+        <text x="100" y="78" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="3" fill="#FFFFFF">THE AI</text>
+        <text x="100" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="3" fill="#B2C612">DOC</text>
+        <line x1="76" y1="122" x2="124" y2="122" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+        <text x="100" y="142" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1.2" fill="rgba(255,255,255,0.78)">Or How I Became</text>
+        <text x="100" y="156" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1.2" fill="rgba(255,255,255,0.78)">an Apocaloptimist</text>
+        <text x="100" y="278" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.5)">A DOCUMENTARY</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip documentary">Documentary</span>
+        <span>Streaming on Prime Video</span>
+      </div>
+      <h3 class="entry-title">The AI Doc: Or How I Became an Apocaloptimist</h3>
+      <p class="entry-byline">A documentary on AI risk, hope, and the space between</p>
+      <p class="entry-note">A documentary built around the filmmaker's arc from AI doom toward what the title calls "apocaloptimism" — the stance of taking catastrophic outcomes seriously while choosing to keep working toward better ones. Pairs naturally with The Thinking Game above: that one tells the institutional story of how DeepMind built modern AI; this one is the more personal register on what it feels like to live alongside a technology whose stakes you take seriously. Two films, two registers, same underlying question.</p>
+      <a class="entry-link" href="https://www.amazon.com/AI-Doc-How-Became-Apocaloptimist/dp/B0GMK2XCZ9" target="_blank" rel="noopener">Watch on Prime Video</a>
+    </div>
+  </article>
+
+  <article class="feature-card cyan">
+    <div class="thumb" aria-label="Marc Andreessen on Lenny's Podcast placeholder">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="#022235"/>
+        <!-- waveform -->
+        <g fill="#4FA8E0">
+          <rect x="32" y="92" width="4" height="16"/>
+          <rect x="44" y="80" width="4" height="40"/>
+          <rect x="56" y="68" width="4" height="64"/>
+          <rect x="68" y="58" width="4" height="84"/>
+          <rect x="80" y="72" width="4" height="56"/>
+          <rect x="92" y="60" width="4" height="80"/>
+          <rect x="104" y="76" width="4" height="48"/>
+          <rect x="116" y="64" width="4" height="72"/>
+          <rect x="128" y="84" width="4" height="32"/>
+          <rect x="140" y="74" width="4" height="52"/>
+          <rect x="152" y="86" width="4" height="28"/>
+          <rect x="164" y="92" width="4" height="16"/>
+        </g>
+        <text x="100" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#FFFFFF">MARC ANDREESSEN</text>
+        <text x="100" y="188" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.6)">LENNY'S PODCAST · 105 MIN</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip podcast">Podcast</span>
+        <span>105 min</span>
+      </div>
+      <h3 class="entry-title">Marc Andreessen on Lenny's Podcast</h3>
+      <p class="entry-byline">Long-form interview on AI, jobs, and careers</p>
+      <p class="entry-note">A wide-ranging strategic interview that covers the questions most CEOs are actually asking — how AI changes hiring, careers, organizational shape, and competitive position. Andreessen is at his most lucid in long-form audio; the 105 minutes is well-spent.</p>
+      <a class="entry-link" href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener">Listen on Lenny's Podcast</a>
+    </div>
+  </article>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 8: Read ============ -->
+<div id="read" class="divider">
+  <div class="divider-inner">
+    <div class="divider-num">08</div>
+    <div class="divider-content">
+      <div class="divider-eyebrow">Section 08</div>
+      <h2 class="divider-title">Read</h2>
+      <p class="divider-deck">Long-form essays and books. A 2015 primer that still reads prescient, two essays from Anthropic CEO Dario Amodei, and two books that argue the upside and the existential downside in their strongest form.</p>
+    </div>
+  </div>
+</div>
+
+<section class="theme">
+<div class="container">
+<div class="entries">
+
+  <article class="feature-card">
+    <div class="thumb poster" aria-label="The AI Revolution essay cover">
+      <!-- SVG placeholder; swap for /images/wait-but-why-ai.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-wbw" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="100%" stop-color="#033354"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-wbw)"/>
+        <!-- horizon / road-to-superintelligence motif -->
+        <g opacity="0.55">
+          <line x1="0" y1="220" x2="200" y2="220" stroke="#4FA8E0" stroke-width="0.5"/>
+          <line x1="80" y1="220" x2="20" y2="300" stroke="#4FA8E0" stroke-width="1"/>
+          <line x1="120" y1="220" x2="180" y2="300" stroke="#4FA8E0" stroke-width="1"/>
+          <line x1="100" y1="220" x2="100" y2="300" stroke="#4FA8E0" stroke-width="1.5"/>
+          <circle cx="100" cy="180" r="20" fill="none" stroke="#4FA8E0" stroke-width="1"/>
+          <circle cx="100" cy="180" r="3" fill="#4FA8E0"/>
+        </g>
+        <text x="100" y="78" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.65)">THE</text>
+        <text x="100" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="3" fill="#FFFFFF">AI</text>
+        <text x="100" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#4FA8E0">REVOLUTION</text>
+        <line x1="76" y1="154" x2="124" y2="154" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>
+        <text x="100" y="170" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1" fill="rgba(255,255,255,0.7)">A two-part series</text>
+        <text x="100" y="262" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" letter-spacing="2.5" fill="rgba(255,255,255,0.85)">TIM URBAN</text>
+        <text x="100" y="278" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.55)">WAIT BUT WHY · JAN 2015</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip essay">Essay</span>
+        <span>Wait But Why</span>
+        <span class="dot">·</span>
+        <span>Jan 2015</span>
+      </div>
+      <h3 class="entry-title">The AI Revolution: A Two-Part Series</h3>
+      <p class="entry-byline">By <strong>Tim Urban</strong>, Wait But Why</p>
+      <p class="entry-note">Tim Urban's 2015 two-part series — written nearly a decade before the LLM era — remains the best general-audience on-ramp to taking AI seriously, and reads as substantively right about most of it. Part 1 walks through what intelligence is and how the path to superintelligence might unfold; <a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-2.html" target="_blank" rel="noopener">Part 2</a> lays out the optimist and pessimist cases, drawing on Bostrom, Kurzweil, and the broader safety community. Read it for the lucid exposition and for the historical perspective on how the conversation looked before ChatGPT. If you have someone in your life who needs to come up to speed on AI quickly, this is the link to send.</p>
+      <a class="entry-link" href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html" target="_blank" rel="noopener">Read Part 1 on waitbutwhy.com</a>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="thumb poster" aria-label="Machines of Loving Grace essay cover">
+      <!-- SVG placeholder; swap for /images/machines-of-loving-grace.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-mlg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#022235"/>
+            <stop offset="100%" stop-color="#011A24"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-mlg)"/>
+        <!-- abstract organic / cybernetic-meadow motif -->
+        <g opacity="0.65">
+          <path d="M -10 240 Q 50 200 100 230 T 210 220" stroke="#B2C612" stroke-width="1.5" fill="none"/>
+          <path d="M -10 256 Q 50 220 100 246 T 210 240" stroke="#B2C612" stroke-width="1" fill="none" opacity="0.7"/>
+          <path d="M -10 272 Q 50 240 100 264 T 210 260" stroke="#B2C612" stroke-width="1" fill="none" opacity="0.5"/>
+        </g>
+        <circle cx="100" cy="76" r="14" fill="none" stroke="#B2C612" stroke-width="1.5"/>
+        <circle cx="100" cy="76" r="3" fill="#B2C612"/>
+        <text x="100" y="124" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">MACHINES</text>
+        <text x="100" y="146" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.7)">OF LOVING</text>
+        <text x="100" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#B2C612">GRACE</text>
+        <line x1="60" y1="190" x2="140" y2="190" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <text x="100" y="208" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.6)">DARIO AMODEI · OCT 2024</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip essay">Essay</span>
+        <span>darioamodei.com</span>
+        <span class="dot">·</span>
+        <span>Oct 2024</span>
+      </div>
+      <h3 class="entry-title">Machines of Loving Grace</h3>
+      <p class="entry-byline">By <strong>Dario Amodei</strong>, CEO of Anthropic</p>
+      <p class="entry-note">Amodei's affirmative case for what powerful AI could do for the world — organized across five domains: biology and physical health, neuroscience and mental health, economic development and poverty alleviation, peace and governance, and work and meaning. Long, roughly 14,000 words, but it is the most coherent pro-AI vision currently in print, written by someone with the technical credibility to make the claims worth weighing. Read it for the strongest version of the optimist case, then read the skeptics in the rest of this list to test it.</p>
+      <a class="entry-link" href="https://www.darioamodei.com/essay/machines-of-loving-grace" target="_blank" rel="noopener">Read on darioamodei.com</a>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="thumb poster" aria-label="The Adolescence of Technology essay cover">
+      <!-- SVG placeholder; swap for /images/adolescence-of-technology.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-aot" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="100%" stop-color="#033354"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-aot)"/>
+        <!-- maturation curve motif -->
+        <g opacity="0.6">
+          <path d="M 30 230 Q 70 230 100 180 Q 130 100 170 80" stroke="#4FA8E0" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="230" r="3" fill="#4FA8E0"/>
+          <circle cx="170" cy="80" r="3" fill="#B2C612"/>
+        </g>
+        <text x="100" y="100" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3" fill="rgba(255,255,255,0.7)">THE</text>
+        <text x="100" y="128" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="#FFFFFF">ADOLESCENCE</text>
+        <text x="100" y="150" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.7)">OF</text>
+        <text x="100" y="176" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="18" letter-spacing="3" fill="#B2C612">TECHNOLOGY</text>
+        <line x1="60" y1="270" x2="140" y2="270" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <text x="100" y="284" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.6)">DARIO AMODEI</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip essay">Essay</span>
+        <span>darioamodei.com</span>
+        <span class="dot">·</span>
+        <span>2025</span>
+      </div>
+      <h3 class="entry-title">The Adolescence of Technology</h3>
+      <p class="entry-byline">By <strong>Dario Amodei</strong>, CEO of Anthropic</p>
+      <p class="entry-note">A follow-up frame from Amodei: the technology has the power of an adult and the judgment of an adolescent, and the responsibility for that gap sits with the people building it and the institutions deploying it. The essay reads as both a counterweight and a companion to <em>Machines of Loving Grace</em> — the optimism remains intact, but the obligations get sharper.</p>
+      <a class="entry-link" href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">Read on darioamodei.com</a>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="thumb poster" aria-label="The Singularity Is Nearer book cover">
+      <!-- SVG placeholder; swap for /images/singularity-is-nearer.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-sing" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#011A24"/>
+            <stop offset="100%" stop-color="#1B2D45"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-sing)"/>
+        <!-- exponential curve motif -->
+        <g opacity="0.55">
+          <path d="M 14 270 Q 80 270 130 200 Q 170 140 186 30" stroke="#B2C612" stroke-width="2.5" fill="none"/>
+          <path d="M 14 270 Q 80 270 130 200 Q 170 140 186 30" stroke="#B2C612" stroke-width="0.8" fill="none" opacity="0.4" transform="translate(4 4)"/>
+          <line x1="14" y1="270" x2="186" y2="270" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <line x1="14" y1="270" x2="14" y2="20" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+        </g>
+        <text x="100" y="78" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">THE SINGULARITY</text>
+        <text x="100" y="100" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="3" fill="#B2C612">IS NEARER</text>
+        <line x1="70" y1="116" x2="130" y2="116" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>
+        <text x="100" y="134" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.7)">When We Merge With AI</text>
+        <text x="100" y="252" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" letter-spacing="3" fill="rgba(255,255,255,0.85)">RAY KURZWEIL</text>
+        <text x="100" y="268" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.5)">2024</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip" style="background:#5E7721">Book</span>
+        <span>Viking</span>
+        <span class="dot">·</span>
+        <span>2024</span>
+      </div>
+      <h3 class="entry-title">The Singularity Is Nearer: When We Merge with AI</h3>
+      <p class="entry-byline">By <strong>Ray Kurzweil</strong></p>
+      <p class="entry-note">The 2024 sequel to Kurzweil's 2005 <em>The Singularity Is Near</em>, written nearly two decades into the future he predicted. Many of the original predictions — AI, intelligent machines, ubiquitous biotech — have been borne out, which gives the new book a particular weight: it is the most committed long-horizon techno-optimist case in print, written by someone whose track record on directional calls is unusually strong, even where the timing has slipped. Read it as the bookend to Amodei's essays — both arguing the upside, but Kurzweil from the singularity-and-merger frame rather than the policy-and-institutions frame.</p>
+      <a class="entry-link" href="https://www.amazon.com/Singularity-Nearer-Ray-Kurzweil/dp/0399562761" target="_blank" rel="noopener">Find on Amazon</a>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="thumb poster" aria-label="If Anyone Builds It Everyone Dies book cover">
+      <!-- SVG placeholder; swap for /images/if-anyone-builds-it.jpg when available -->
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-iabi" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A0608"/>
+            <stop offset="60%" stop-color="#2A0A0E"/>
+            <stop offset="100%" stop-color="#011A24"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="300" fill="url(#g-iabi)"/>
+        <!-- stark warning mark -->
+        <g opacity="0.85">
+          <circle cx="100" cy="166" r="34" fill="none" stroke="#861623" stroke-width="2"/>
+          <line x1="78" y1="144" x2="122" y2="188" stroke="#861623" stroke-width="2"/>
+        </g>
+        <text x="100" y="74" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">IF ANYONE</text>
+        <text x="100" y="92" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">BUILDS IT,</text>
+        <text x="100" y="116" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="3" fill="#861623">EVERYONE</text>
+        <text x="100" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="3" fill="#861623">DIES</text>
+        <text x="100" y="240" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="8" letter-spacing="1.2" fill="rgba(255,255,255,0.65)">Why Superhuman AI Would</text>
+        <text x="100" y="252" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="8" letter-spacing="1.2" fill="rgba(255,255,255,0.65)">Kill Us All</text>
+        <line x1="76" y1="266" x2="124" y2="266" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+        <text x="100" y="282" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.85)">YUDKOWSKY · SOARES</text>
+      </svg>
+    </div>
+    <div class="feature-content">
+      <div class="entry-meta">
+        <span class="chip" style="background:#861623">Book</span>
+        <span>2025</span>
+      </div>
+      <h3 class="entry-title">If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All</h3>
+      <p class="entry-byline">By <strong>Eliezer Yudkowsky</strong> and <strong>Nate Soares</strong></p>
+      <p class="entry-note">The hard end of the AI risk argument, in book form. The premise is exactly what the title says: building superhuman AI without solving alignment is plausibly an extinction event, and the world is moving toward it anyway. Yudkowsky and Soares have been making versions of this case for years inside the AI safety community; this is the consolidated, written-for-a-general-audience statement of it. Worth reading even — especially — if you expect to disagree, because the argument deserves to be engaged on its strongest formulation rather than dismissed as a strawman. Reads as the deliberate counterweight to Kurzweil and Amodei in this section.</p>
+      <a class="entry-link" href="https://www.amazon.com/Anyone-Builds-Everyone-Dies-Superhuman/dp/B0F2B6JJY2" target="_blank" rel="noopener">Find on Amazon</a>
+    </div>
+  </article>
+
+</div>
+</div>
+</section>
+
+<div class="ornament">· · ·</div>
+
+<!-- Colophon -->
+<footer class="colophon">
+  <div class="colophon-inner">
+    <h3>About this list</h3>
+    <p>Curated by Jimmy Fortuna as the public companion to a YPO Southern 7 presentation on artificial intelligence. The list is selective by design — the goal is fewer, better readings. The dates at the top of each section are the most recent edit, not the publication date of the items.</p>
+    <p>Every link goes to the original publisher. Nothing is hosted here.</p>
+    <div class="colophon-meta">© 2026 Jimmy Fortuna · Last updated May 4, 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Highlight current section in topnav
+  const links = document.querySelectorAll('.topnav a');
+  const sections = Array.from(document.querySelectorAll('.divider'));
+  function onScroll() {
+    const y = window.scrollY + 90;
+    let active = sections[0];
+    for (const s of sections) { if (s.offsetTop <= y) active = s; }
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + active.id);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
