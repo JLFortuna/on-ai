@@ -401,6 +401,7 @@
   .thumb.poster { aspect-ratio: 2 / 3; }
   @media (max-width: 720px) { .thumb { max-width: 200px; } }
   .thumb svg { display: block; width: 100%; height: 100%; }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
   .feature-content { display: flex; flex-direction: column; justify-content: center; }
 
   /* ───────── ORNAMENT ───────── */
@@ -969,22 +970,8 @@
 <div class="entries">
 
   <article class="feature-card">
-    <div class="thumb" aria-label="Ethan Mollick portrait placeholder">
-      <!-- SVG placeholder; swap for /images/mollick.jpg when available -->
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-mollick" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#022235"/>
-            <stop offset="100%" stop-color="#033354"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="200" fill="url(#g-mollick)"/>
-        <circle cx="100" cy="78" r="32" fill="#B2C612" opacity="0.18"/>
-        <circle cx="100" cy="78" r="22" fill="#B2C612"/>
-        <text x="100" y="84" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" fill="#022235">EM</text>
-        <text x="100" y="142" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#FFFFFF">ETHAN MOLLICK</text>
-        <text x="100" y="162" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.6)">ONE USEFUL THING</text>
-      </svg>
+    <div class="thumb">
+      <img src="images/thumbnails/ethan-mollick.jpg" alt="Ethan Mollick portrait" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -999,20 +986,8 @@
   </article>
 
   <article class="feature-card">
-    <div class="thumb" aria-label="Nate B. Jones portrait placeholder">
-      <!-- SVG placeholder; swap for /images/nate-jones.jpg when available -->
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-nate" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#011A24"/>
-            <stop offset="100%" stop-color="#022235"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="200" fill="url(#g-nate)"/>
-        <polygon points="80,68 80,108 120,88" fill="#861623"/>
-        <text x="100" y="142" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#FFFFFF">NATE B. JONES</text>
-        <text x="100" y="162" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.6)">YOUTUBE</text>
-      </svg>
+    <div class="thumb">
+      <img src="images/thumbnails/nate-b-jones.webp" alt="Nate B. Jones portrait" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -1193,33 +1168,8 @@
 <div class="entries">
 
   <article class="feature-card">
-    <div class="thumb poster" aria-label="The AI Revolution essay cover">
-      <!-- SVG placeholder; swap for /images/wait-but-why-ai.jpg when available -->
-      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-wbw" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#011A24"/>
-            <stop offset="100%" stop-color="#033354"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="300" fill="url(#g-wbw)"/>
-        <!-- horizon / road-to-superintelligence motif -->
-        <g opacity="0.55">
-          <line x1="0" y1="220" x2="200" y2="220" stroke="#4FA8E0" stroke-width="0.5"/>
-          <line x1="80" y1="220" x2="20" y2="300" stroke="#4FA8E0" stroke-width="1"/>
-          <line x1="120" y1="220" x2="180" y2="300" stroke="#4FA8E0" stroke-width="1"/>
-          <line x1="100" y1="220" x2="100" y2="300" stroke="#4FA8E0" stroke-width="1.5"/>
-          <circle cx="100" cy="180" r="20" fill="none" stroke="#4FA8E0" stroke-width="1"/>
-          <circle cx="100" cy="180" r="3" fill="#4FA8E0"/>
-        </g>
-        <text x="100" y="78" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.65)">THE</text>
-        <text x="100" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="3" fill="#FFFFFF">AI</text>
-        <text x="100" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#4FA8E0">REVOLUTION</text>
-        <line x1="76" y1="154" x2="124" y2="154" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>
-        <text x="100" y="170" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1" fill="rgba(255,255,255,0.7)">A two-part series</text>
-        <text x="100" y="262" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" letter-spacing="2.5" fill="rgba(255,255,255,0.85)">TIM URBAN</text>
-        <text x="100" y="278" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.55)">WAIT BUT WHY · JAN 2015</text>
-      </svg>
+    <div class="thumb poster">
+      <img src="images/thumbnails/tim-urban.jpg" alt="Tim Urban portrait" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -1236,30 +1186,8 @@
   </article>
 
   <article class="feature-card">
-    <div class="thumb poster" aria-label="Machines of Loving Grace essay cover">
-      <!-- SVG placeholder; swap for /images/machines-of-loving-grace.jpg when available -->
-      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-mlg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#022235"/>
-            <stop offset="100%" stop-color="#011A24"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="300" fill="url(#g-mlg)"/>
-        <!-- abstract organic / cybernetic-meadow motif -->
-        <g opacity="0.65">
-          <path d="M -10 240 Q 50 200 100 230 T 210 220" stroke="#B2C612" stroke-width="1.5" fill="none"/>
-          <path d="M -10 256 Q 50 220 100 246 T 210 240" stroke="#B2C612" stroke-width="1" fill="none" opacity="0.7"/>
-          <path d="M -10 272 Q 50 240 100 264 T 210 260" stroke="#B2C612" stroke-width="1" fill="none" opacity="0.5"/>
-        </g>
-        <circle cx="100" cy="76" r="14" fill="none" stroke="#B2C612" stroke-width="1.5"/>
-        <circle cx="100" cy="76" r="3" fill="#B2C612"/>
-        <text x="100" y="124" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">MACHINES</text>
-        <text x="100" y="146" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.7)">OF LOVING</text>
-        <text x="100" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#B2C612">GRACE</text>
-        <line x1="60" y1="190" x2="140" y2="190" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-        <text x="100" y="208" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.6)">DARIO AMODEI · OCT 2024</text>
-      </svg>
+    <div class="thumb poster">
+      <img src="images/thumbnails/dario-amodei.jpg" alt="Dario Amodei portrait" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -1276,29 +1204,8 @@
   </article>
 
   <article class="feature-card">
-    <div class="thumb poster" aria-label="The Adolescence of Technology essay cover">
-      <!-- SVG placeholder; swap for /images/adolescence-of-technology.jpg when available -->
-      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-aot" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#011A24"/>
-            <stop offset="100%" stop-color="#033354"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="300" fill="url(#g-aot)"/>
-        <!-- maturation curve motif -->
-        <g opacity="0.6">
-          <path d="M 30 230 Q 70 230 100 180 Q 130 100 170 80" stroke="#4FA8E0" stroke-width="2" fill="none"/>
-          <circle cx="30" cy="230" r="3" fill="#4FA8E0"/>
-          <circle cx="170" cy="80" r="3" fill="#B2C612"/>
-        </g>
-        <text x="100" y="100" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3" fill="rgba(255,255,255,0.7)">THE</text>
-        <text x="100" y="128" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="#FFFFFF">ADOLESCENCE</text>
-        <text x="100" y="150" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="10" letter-spacing="3" fill="rgba(255,255,255,0.7)">OF</text>
-        <text x="100" y="176" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="18" letter-spacing="3" fill="#B2C612">TECHNOLOGY</text>
-        <line x1="60" y1="270" x2="140" y2="270" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-        <text x="100" y="284" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.6)">DARIO AMODEI</text>
-      </svg>
+    <div class="thumb poster">
+      <img src="images/thumbnails/dario-amodei.jpg" alt="Dario Amodei portrait" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -1315,30 +1222,8 @@
   </article>
 
   <article class="feature-card">
-    <div class="thumb poster" aria-label="The Singularity Is Nearer book cover">
-      <!-- SVG placeholder; swap for /images/singularity-is-nearer.jpg when available -->
-      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-sing" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#011A24"/>
-            <stop offset="100%" stop-color="#1B2D45"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="300" fill="url(#g-sing)"/>
-        <!-- exponential curve motif -->
-        <g opacity="0.55">
-          <path d="M 14 270 Q 80 270 130 200 Q 170 140 186 30" stroke="#B2C612" stroke-width="2.5" fill="none"/>
-          <path d="M 14 270 Q 80 270 130 200 Q 170 140 186 30" stroke="#B2C612" stroke-width="0.8" fill="none" opacity="0.4" transform="translate(4 4)"/>
-          <line x1="14" y1="270" x2="186" y2="270" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-          <line x1="14" y1="270" x2="14" y2="20" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-        </g>
-        <text x="100" y="78" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">THE SINGULARITY</text>
-        <text x="100" y="100" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="3" fill="#B2C612">IS NEARER</text>
-        <line x1="70" y1="116" x2="130" y2="116" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>
-        <text x="100" y="134" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="9" letter-spacing="1.5" fill="rgba(255,255,255,0.7)">When We Merge With AI</text>
-        <text x="100" y="252" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" letter-spacing="3" fill="rgba(255,255,255,0.85)">RAY KURZWEIL</text>
-        <text x="100" y="268" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.5)">2024</text>
-      </svg>
+    <div class="thumb poster">
+      <img src="images/thumbnails/singularity-is-nearer.jpg" alt="The Singularity Is Near book cover" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
@@ -1355,31 +1240,8 @@
   </article>
 
   <article class="feature-card">
-    <div class="thumb poster" aria-label="If Anyone Builds It Everyone Dies book cover">
-      <!-- SVG placeholder; swap for /images/if-anyone-builds-it.jpg when available -->
-      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="g-iabi" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1A0608"/>
-            <stop offset="60%" stop-color="#2A0A0E"/>
-            <stop offset="100%" stop-color="#011A24"/>
-          </linearGradient>
-        </defs>
-        <rect width="200" height="300" fill="url(#g-iabi)"/>
-        <!-- stark warning mark -->
-        <g opacity="0.85">
-          <circle cx="100" cy="166" r="34" fill="none" stroke="#861623" stroke-width="2"/>
-          <line x1="78" y1="144" x2="122" y2="188" stroke="#861623" stroke-width="2"/>
-        </g>
-        <text x="100" y="74" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">IF ANYONE</text>
-        <text x="100" y="92" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" letter-spacing="2.5" fill="#FFFFFF">BUILDS IT,</text>
-        <text x="100" y="116" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="3" fill="#861623">EVERYONE</text>
-        <text x="100" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="20" letter-spacing="3" fill="#861623">DIES</text>
-        <text x="100" y="240" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="8" letter-spacing="1.2" fill="rgba(255,255,255,0.65)">Why Superhuman AI Would</text>
-        <text x="100" y="252" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="400" font-style="italic" font-size="8" letter-spacing="1.2" fill="rgba(255,255,255,0.65)">Kill Us All</text>
-        <line x1="76" y1="266" x2="124" y2="266" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-        <text x="100" y="282" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="8" letter-spacing="2" fill="rgba(255,255,255,0.85)">YUDKOWSKY · SOARES</text>
-      </svg>
+    <div class="thumb poster">
+      <img src="images/thumbnails/if-anyone-builds-it.jpg" alt="If Anyone Builds It, Everyone Dies book cover" loading="lazy">
     </div>
     <div class="feature-content">
       <div class="entry-meta">
